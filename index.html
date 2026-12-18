@@ -1,37 +1,66 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bathroom Wall Planner</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#252b26;font:14px/1.45 system-ui}header{background:#26372e;color:white;padding:16px 22px}h1{font-size:19px;margin:0}main{display:grid;grid-template-columns:minmax(0,1fr)310px;gap:14px;padding:14px;max-width:1500px;margin:auto}.stage,.panel{background:white;border:1px solid #d8ded6;border-radius:9px;padding:12px}.toolbar,.layers{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}button{padding:7px 10px;border:1px solid #cbd2c8;background:white;border-radius:6px;cursor:pointer}.primary{background:#476b55;color:white}.drawing{background:#f0f0ea;overflow:auto;display:flex;justify-content:center;min-height:400px}svg{width:min(100%,780px);height:auto;max-height:calc(100vh - 170px)}.panel{display:flex;flex-direction:column;gap:12px}.group{border-bottom:1px solid #ddd;padding-bottom:11px}h2{font-size:15px;margin:0 0 8px}.field{display:flex;justify-content:space-between;gap:8px;margin:7px 0}.field input{width:95px;padding:6px;border:1px solid #cbd2c8;border-radius:5px}.readout{white-space:pre-line;background:#f1f4ef;border-radius:6px;padding:9px;font-size:12px}.status{font-size:12px;color:#687168}.error{color:#a13e2d}.ok{color:#326a42}@media(max-width:850px){main{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}svg{max-height:none}}@media print{header,.toolbar,.panel,.layers{display:none!important}main{display:block;padding:0}.stage{border:0}svg{max-height:none;width:100%}}</style></head><body><header><h1>Bathroom Wall Planner</h1><small>Dimensioned front elevation · inches · schematic, verify field conditions</small></header><main><section class="stage"><div class="toolbar"><button id="zm">Zoom +</button><button id="zr">Reset zoom</button><button id="print" class="primary">Print / Save PDF</button><button id="save">Export JSON</button><button id="load">Import JSON</button><input id="file" type="file" accept=".json" hidden></div><div class="layers"><label><input type="checkbox" data-layer="architecture" checked> Architecture</label><label><input type="checkbox" data-layer="framing" checked> Framing</label><label><input type="checkbox" data-layer="fixtures" checked> Fixtures</label><label><input type="checkbox" data-layer="electrical" checked> Electrical</label><label><input type="checkbox" data-layer="dimensions" checked> References</label></div><div class="drawing"><svg id="s" viewBox="-8 -8 86 112" aria-label="Bathroom wall front elevation"></svg></div></section><aside class="panel"><section class="group"><h2>Wall cabinet</h2><div class="field"><label>Left edge X (½″ steps)</label><input id="cab" type="number" min="0" max="42" step=".5" value="42"></div><small>26″ wide × 29½″ tall. Top aligned at 75 15⁄16″; right edge at least 2″ from wall.</small></section><section class="group"><h2>Symmetrical lights</h2><div class="field"><label>Shim thickness (¼″ steps)</label><input id="shim" type="number" min="0" max="4.5" step=".25" value="2.25"></div><div id="light" class="readout"></div></section><section class="group"><h2>Fixed geometry</h2><div class="readout">Wall 70″ × 96″
-Vanity 30″ × 20″; center X 18½″; top Y 35″
-Mirror frame 20″ × 24″; center X 18½″; top Y 75 15⁄16″
-Inset 14″ × 22⅛″
-Toilet center X 51″
-Stud centers ¾″, 7″, 23″, 39″, 55″
-Stud width 1½″
-New clear opening 14″ centered at X 18½″
-Top plate underside Y 75″
-Support plate top Y 52⅞″
-Bottom plate top Y 49½″</div></section><section><h2>Coordinates / validation</h2><div id="coords" class="readout"></div><div id="status" class="status ok"></div></section></aside></main><script>
-(()=>{const $=x=>document.getElementById(x),s=$('s'),N='http://www.w3.org/2000/svg',S={cab:42,shim:2.25,zoom:1,layers:{architecture:true,framing:true,fixtures:true,electrical:true,dimensions:true}},m={x:8.5,y:51.9375,w:20,h:24},top=75.9375,r=2.565;
-const E=(t,a={},p=s)=>{let e=document.createElementNS(N,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));p.append(e);return e},R=(x,y,w,h,fill,p,stroke='#554c40',sw=.15)=>E('rect',{x,y,width:w,height:h,fill,stroke,'stroke-width':sw},p),L=(x1,y1,x2,y2,c,p,dash='')=>E('line',{x1,y1,x2,y2,stroke:c,'stroke-width':.14,'stroke-dasharray':dash},p),T=(x,y,v,size,c,p)=>{let t=E('text',{x,y,'font-size':size,fill:c,'text-anchor':'middle','font-family':'system-ui'},p);t.textContent=v},G=n=>E('g',{'data-layer':n});
-function draw(){s.innerHTML='';s.setAttribute('viewBox',`-8 -8 ${86/S.zoom} ${112/S.zoom}`);let a=G('architecture'),f=G('framing'),v=G('fixtures'),e=G('electrical'),d=G('dimensions');
-R(0,0,70,96,'#c87958',a,'#694b3d',.25);R(0,93,70,3,'#f5f3ec',a,'#aaa');T(35,12,'BATHROOM WALL · 70″ × 96″',1.6,'white',a);
-[0,6.25,22.25,38.25,54.25].forEach(x=>R(x,0,1.5,96,'#d7b98c',f));R(10,49.5,1.5,25.5,'#d7b98c',f);R(25.5,49.5,1.5,25.5,'#d7b98c',f);R(1.5,48,36.75,1.5,'#c49a68',f);R(1.5,75,36.75,1.5,'#c49a68',f);R(11.5,51.375,14,1.5,'#c49a68',f);T(18.5,47.2,'25½″ CLEAR',.9,'white',f);T(18.5,55.8,'SUPPORT PLATE',.8,'white',f);
-R(41,68,20,8,'#f4f3ed',v);R(44,58,14,10,'#f4f3ed',v);E('path',{d:'M43 68 C40 75 42 85 47 88 L53 88 C58 85 60 75 57 68 Z',fill:'#f4f3ed',stroke:'#626862','stroke-width':.25},v);T(51,63,'TOILET',1,'#626862',v);
-R(3.5,61,30,20,'#79563b',v);R(3.5,61,30,2,'#eee9dd',v);R(4.5,63,8,17,'#6d4b34',v);for(let x=13.5;x<32;x+=1.25)L(x,63.5,x,80.5,'#ad8966',v);L(18.5,61,18.5,56.4,'#8a6543',v);T(18.5,84,'VANITY · 30″ × 20″',1,'white',v);
-R(m.x,m.y,20,24,'#72543c',v);R(9.4375,52.875,18.125,22.125,'#cbd8d6',v);R(9.8,53.2,17.4,21.4,'#dce7e4',v);T(18.5,66,'MIRROR',1.1,'#61706c',v);
-R(S.cab,top-29.5,26,29.5,'#79563b',v);R(S.cab+1,top-28.5,24,17,'#684831',v);for(let x=S.cab+2;x<S.cab+24;x+=1.15)L(x,top-28,x,top-12,'#b28d67',v);R(S.cab+1,top-10.5,24,9.5,'#513d2d',v);T(S.cab+13,top-5,'OPEN SHELF',.85,'#f2e6d4',v);
-let lx=8-S.shim,rx=37-lx;[lx,rx].forEach(x=>{E('circle',{cx:x,cy:top-11,r,fill:'#b48b54',stroke:'#5f4b32','stroke-width':.18},v);R(x-.8,top-31,1.6,17,'#e8e3d6',v);L(x,top-30,x,top-15,'#b58e55',v);E('circle',{cx:x,cy:top-11,r:2,fill:'#dce5e3',stroke:'#596b68','stroke-width':.16},e);T(x,top-10.7,'4″',.65,'#45524f',e)});
-L(18.5,0,18.5,96,'white',d,'1 1');L(0,61,70,61,'white',d,'3 1');L(0,21,70,21,'white',d,'3 1');T(35,107,'70″',1.1,'#333',d);L(0,108,70,108,'#555',d);
-[a,f,v,e,d].forEach(g=>g.style.display=S.layers[g.getAttribute('data-layer')]?'':'none');validate()}
-function validate(){let x=8-S.shim,errs=[];if(x<3.5)errs.push('Box conflicts with Stud 1.');if(x>5.9375)errs.push('Fixture base overlaps mirror.');if(S.cab>42)errs.push('Cabinet violates wall clearance.');$('light').textContent=`Left box/base center X: ${x.toFixed(2)}″
-Right box/base center X: ${(37-x).toFixed(2)}″
-Box 4″ · base diameter 5.13″
-Box to Stud 1 clearance: ${(x-3.5).toFixed(2)}″
-Base to shower wall clearance: ${(x-r).toFixed(2)}″
-Base to mirror clearance: ${(8.5-x-r).toFixed(2)}″
-Feasible shim: 2¼″–4½″`;$('coords').textContent=`Cabinet X: ${S.cab}″–${S.cab+26}″; Y: ${(top-29.5).toFixed(4)}″–${top}″
-Mirror X: 8.5″–28.5″; Y: 51.9375″–75.9375″
-Light centers: ${x.toFixed(2)}″ and ${(37-x).toFixed(2)}″
-Light top: 75.9375″`;$('status').textContent=errs.join(' ')||'No modeled clearance conflicts.';$('status').className='status '+(errs.length?'error':'ok')}
-$('cab').onchange=e=>{S.cab=Math.max(0,Math.min(42,Math.round(+e.target.value*2)/2));draw()};$('shim').onchange=e=>{S.shim=Math.max(0,Math.min(4.5,Math.round(+e.target.value*4)/4));draw()};document.querySelectorAll('[data-layer]').forEach(c=>c.onchange=()=>{S.layers[c.dataset.layer]=c.checked;draw()});$('zm').onclick=()=>{S.zoom=Math.min(2.5,S.zoom*1.2);draw()};$('zr').onclick=()=>{S.zoom=1;draw()};$('print').onclick=()=>window.print();
-function dl(n,t,m){let u=URL.createObjectURL(new Blob([t],{type:m})),a=document.createElement('a');a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}$('save').onclick=()=>dl('bathroom-planner.json',JSON.stringify({version:1,state:S},null,2),'application/json');$('load').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let p=JSON.parse(await e.target.files[0].text());if(p.version!==1)throw Error('Unsupported version');Object.assign(S,p.state);S.layers={...S.layers,...p.state.layers};document.querySelectorAll('[data-layer]').forEach(c=>c.checked=S.layers[c.dataset.layer]);draw()}catch(err){alert(err.message)}e.target.value=''};draw()})();
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bathroom Wall Planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#27312a;font:14px/1.45 system-ui}header{background:#293b30;color:#fff;padding:14px 18px}h1{font-size:20px;margin:0}header small{opacity:.8}main{max-width:1500px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}.stage,.panel{background:#fff;border:1px solid #d8ded6;border-radius:10px;padding:12px;min-width:0}.toolbar,.layers{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}button{border:1px solid #cbd3ca;border-radius:6px;padding:8px 10px;background:#fff;color:#263b30;font:inherit}.primary{background:#496b55;color:white}.drawing{background:#f4f3ed;border-radius:6px;overflow:auto;display:flex;justify-content:center;align-items:flex-start}svg{display:block;width:100%;height:auto;max-height:calc(100vh - 165px);min-width:340px}.panel{display:flex;flex-direction:column;gap:12px}.group{border-bottom:1px solid #e0e4dd;padding-bottom:10px}h2{font-size:15px;margin:0 0 7px}.field{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0}.field input{width:88px;padding:6px;border:1px solid #cbd3ca;border-radius:5px;font:inherit}.readout{background:#f1f4ef;border-radius:6px;padding:9px;white-space:pre-line;font-size:12px}.status{font-size:12px}.ok{color:#28643a}.bad{color:#a13e2d}.layers label{font-size:13px;white-space:nowrap}@media(max-width:850px){main{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start}.stage{padding:8px}.drawing{overflow-x:auto}svg{max-height:none;width:100%;min-width:0}}@media(max-width:430px){header{padding:11px 14px}main{padding:7px;gap:8px}.toolbar button{padding:7px;font-size:12px}.layers{gap:5px}.layers label{font-size:12px}}@media print{header,.toolbar,.panel,.layers{display:none!important}main{display:block;padding:0}.stage{border:0;padding:0}.drawing{background:white}svg{width:100%;max-height:none}}
+</style></head><body>
+<header><h1>Bathroom Wall Planner</h1><small>Dimensioned front elevation · inches · schematic, verify field conditions</small></header>
+<main><section class="stage"><div class="toolbar"><button id="zoom">Zoom +</button><button id="reset">Reset zoom</button><button id="print" class="primary">Print / Save PDF</button><button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden></div>
+<div class="layers"><label><input type="checkbox" data-layer="architecture" checked> Architecture</label><label><input type="checkbox" data-layer="framing" checked> Framing</label><label><input type="checkbox" data-layer="fixtures" checked> Fixtures</label><label><input type="checkbox" data-layer="electrical" checked> Electrical</label><label><input type="checkbox" data-layer="dimensions" checked> Dimensions</label></div>
+<div class="drawing"><svg id="drawing" viewBox="-7 -9 84 112" role="img" aria-label="Dimensioned bathroom wall elevation"></svg></div></section>
+<aside class="panel">
+<section class="group"><h2>Wall cabinet</h2><div class="field"><label for="cab">Left edge X (½″ increments)</label><input id="cab" type="number" min="0" max="42" step=".5" value="38"></div><small>26″ wide × 29½″ tall. Centered over toilet at X=51″. Top at 75 15⁄16″.</small></section>
+<section class="group"><h2>Light positioning</h2><div class="field"><label for="shim">Shim thickness (¼″ increments)</label><input id="shim" type="number" min="2.25" max="4.5" step=".25" value="2.25"></div><div id="lightInfo" class="readout"></div></section>
+<section class="group"><h2>Fixed geometry</h2><div class="readout">Wall: 70″ wide × 96″ high
+Vanity: 30″ × 20″; center X=18½″; top Y=35″
+Mirror frame: 20″ × 24″; center X=18½″; top Y=75 15⁄16″
+Recessed mirror: 14″ × 22⅛″
+Toilet center X=51″; tank width 20″
+Cabinet: 26″ × 29½″
+Stud centers: ¾″, 7″, 23″, 39″, 55″
+New framing opening: 14″ wide, X=11½″–25½″</div></section>
+<section><h2>Clearance check</h2><div id="status" class="readout status"></div></section>
+</aside></main>
+<script>
+(()=>{const $=id=>document.getElementById(id),svg=$('drawing'),NS='http://www.w3.org/2000/svg');const state={cab:38,shim:2.25,zoom:1,layers:{architecture:true,framing:true,fixtures:true,electrical:true,dimensions:true}};
+const Y=y=>96-y, group=n=>el('g',{'data-layer':n}), el=(tag,attrs={},parent=svg)=>{const q=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>q.setAttribute(k,v));parent.append(q);return q};
+function rect(x,y,w,h,fill,parent,stroke='#675b4c',sw=.16){return el('rect',{x,y:Y(y+h),width:w,height:h,fill,stroke,'stroke-width':sw},parent)}
+function line(x1,y1,x2,y2,color,parent,dash=''){return el('line',{x1,y1:Y(y1),x2,y2:Y(y2),stroke:color,'stroke-width':.14,'stroke-dasharray':dash},parent)}
+function circle(x,y,r,fill,parent,stroke='#655744'){return el('circle',{cx:x,cy:Y(y),r,fill,stroke,'stroke-width':.2},parent)}
+function text(x,y,str,size,color,parent,anchor='middle'){let t=el('text',{x,y:Y(y),'font-size':size,fill:color,'text-anchor':anchor,'font-family':'Arial,sans-serif'},parent);t.textContent=str}
+function draw(){svg.innerHTML='';svg.setAttribute('viewBox',`-7 -9 ${84/state.zoom} ${112/state.zoom}`);
+const a=group('architecture'),f=group('framing'),v=group('fixtures'),e=group('electrical'),d=group('dimensions');
+// Wall and finish
+rect(0,0,70,96,'#c27d5d',a,'#604b3d',.25);rect(0,0,70,3,'#f1eee6',a,'#aaa');text(35,88,'BATHROOM WALL · 70″ × 96″',1.35,'#f8e8dc',a);
+// Studs and new framing, all coordinates from left and finished floor
+[.0,6.25,22.25,38.25,54.25].forEach(x=>rect(x,0,1.5,96,'#d6b887',f));
+rect(1.5,46.5,36.75,1.5,'#bd9666',f);rect(1.5,74.5,36.75,1.5,'#bd9666',f);
+rect(10,48,1.5,26.5,'#d6b887',f);rect(25.5,48,1.5,26.5,'#d6b887',f);rect(11.5,50.875,14,1.5,'#bd9666',f);
+text(18.5,54,'14″ CLEAR OPENING',.9,'#fff',f);
+// Vanity and basin; vanity occupies x=3.5..33.5, y=15..35
+rect(3.5,15,30,20,'#65452f',v);rect(3.5,33.8,30,1.2,'#eee9df',v);rect(4.5,16,8,17,'#735039',v);rect(13.5,16,19,17,'#684831',v);for(let x=14;x<32;x+=1.1)line(x,16,x,33,'#a17b58',v);
+rect(3.5,35,30,1.1,'#f2eee5',v);rect(5,35.2,27,1.2,'#f8f6f0',v);line(18.5,35,18.5,42,'#9b744d',v);text(18.5,12.3,'VANITY · 30″ × 20″',1,'#fff',v);
+// Mirror frame: x=8.5..28.5, y=51.9375..75.9375
+rect(8.5,51.9375,20,24,'#5e4432',v);rect(9.45,52.875,18.1,22.125,'#d9e4e2',v,'#9a9b8d',.15);rect(9.8,53.2,17.4,21.45,'#e8efed',v,'#fff',.1);text(18.5,64,'MIRROR',1.05,'#61716c',v);
+// Cabinet corrected: x=38..64, centered on toilet x=51; y=46.4375..75.9375
+rect(state.cab,46.4375,26,29.5,'#65452f',v);rect(state.cab+1,59.4,24,15.9,'#79583c',v);for(let x=state.cab+2;x<state.cab+24;x+=1.05)line(x,60,x,74.5,'#b18a62',v);rect(state.cab+1,47.4,24,10.8,'#493628',v);text(state.cab+13,52.8,'OPEN SHELF',.85,'#f0e3d1',v);
+// Toilet below cabinet, centered x=51; tank starts at y=26, cabinet bottom y=46.4375: no overlap
+rect(41,9,20,18,'#f4f2eb',v,'#777b74',.25);rect(41.5,25.5,19,1.2,'#e4e1d9',v);rect(42.5,7,17,3,'#eae8e0',v);el('path',{d:`M ${42.5} ${Y(9)} C 39 ${Y(2)} 42 ${Y(-1)} 47 ${Y(-1)} L 55 ${Y(-1)} C 60 ${Y(-1)} 63 ${Y(2)} 59.5 ${Y(9)} Z`,fill:'#f3f1e9',stroke:'#777b74','stroke-width':.25},v);text(51,18,'TOILET',1,'#73766f',v);
+// Vertical 22-inch sconces: upper globe plus vertical stem/backplate. Globe 6.25" dia, centers on the fixture centerline.
+const lx=8-state.shim,rx=37-lx;[lx,rx].forEach(x=>{rect(x-.48,53.9375, .96,22,'#98734c',v,'#604a32',.15);circle(x,67.8,3.125,'#f4edda',v,'#b38d58');circle(x,67.8,2.75,'#fff9e9',v,'#ded3bd');rect(x-1.1,54,2.2,2.5,'#6d5339',v);circle(x,53.7,.75,'#795d3e',v);circle(x,67.8,2,'none',e,'#687c78')});
+// electrical boxes and center marks
+[lx,rx].forEach(x=>{rect(x-2,65.8,4,4,'none',e,'#4d6c69',.18);line(x-2,67.8,x+2,67.8,'#4d6c69',e,' .3 .3');line(x,65.8,x,69.8,'#4d6c69',e,' .3 .3')});
+// dimensions/reference lines
+line(18.5,0,18.5,96,'#fff',d,'1 1');line(0,35,70,35,'#fff',d,'2 1');line(0,75,70,75,'#fff',d,'2 1');text(35,103,'70″ W × 96″ H',1.2,'#333',d);line(0,101,70,101,'#444',d);line(0,0,0,96,'#444',d);line(70,0,70,96,'#444',d);
+[a,f,v,e,d].forEach(g=>g.style.display=state.layers[g.getAttribute('data-layer')]?'':'none');validate()}
+function validate(){const x=8-state.shim,errs=[];if(x<3.5)errs.push('Electrical box conflicts with Stud 1.');if(x>5.935)errs.push('Fixture base overlaps mirror frame.');if(state.cab<38||state.cab>42)errs.push('Cabinet position must keep its right edge at least 2″ from right wall.');if(Math.abs(state.cab+13-51)>.01)errs.push('Cabinet is not centered over toilet.');$('lightInfo').textContent=`Left fixture center X: ${x.toFixed(2)}″
+Right fixture center X: ${(37-x).toFixed(2)}″
+Shim: ${state.shim.toFixed(2)}″
+Allowed shim range: 2¼″–4½″
+Mirror clearance at fixture base: ${(8.5-x-2.565).toFixed(3)}″`;
+$('status').textContent=errs.length?errs.join('\n'):'No modeled clearance conflicts. Cabinet center X=51″, aligned with toilet. Toilet and cabinet are vertically separated.';$('status').className='readout status '+(errs.length?'bad':'ok')}
+$('cab').value=state.cab;$('shim').value=state.shim;$('cab').onchange=e=>{state.cab=Math.max(38,Math.min(42,Math.round(Number(e.target.value)*2)/2));e.target.value=state.cab;draw()};$('shim').onchange=e=>{state.shim=Math.max(2.25,Math.min(4.5,Math.round(Number(e.target.value)*4)/4));e.target.value=state.shim;draw()};
+document.querySelectorAll('[data-layer]').forEach(c=>c.onchange=()=>{state.layers[c.dataset.layer]=c.checked;draw()});$('zoom').onclick=()=>{state.zoom=Math.min(2,state.zoom*1.2);draw()};$('reset').onclick=()=>{state.zoom=1;draw()};$('print').onclick=()=>window.print();
+function download(name,body,type){const u=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('export').onclick=()=>download('bathroom-planner.json',JSON.stringify({version:1,state},null,2),'application/json');$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(data.version!==1)throw Error('Unsupported file version');Object.assign(state,data.state);state.layers={...state.layers,...data.state.layers};$('cab').value=state.cab;$('shim').value=state.shim;document.querySelectorAll('[data-layer]').forEach(c=>c.checked=state.layers[c.dataset.layer]);draw()}catch(err){alert(err.message)}e.target.value=''};draw();
+})();
 </script></body></html>

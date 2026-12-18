@@ -32,15 +32,21 @@ const a=group('architecture'),f=group('framing'),v=group('fixtures'),e=group('el
 // Wall and finish
 rect(0,0,70,96,'#c27d5d',a,'#604b3d',.25);rect(0,0,70,3,'#f1eee6',a,'#aaa');text(35,88,'BATHROOM WALL · 70″ × 96″',1.35,'#f8e8dc',a);
 // Studs and new framing, all coordinates from left and finished floor
-// Studs 2 and 3 are intentionally cut back between the plates; studs 1, 4 and 5 remain continuous.
-[.0,38.25,54.25].forEach(x=>rect(x,0,1.5,96,'#d6b887',f));
+// Original studs: studs 2 and 3 are removed only in the open span between the plates.
+[0,38.25,54.25].forEach(x=>rect(x,0,1.5,96,'#d6b887',f));
 [6.25,22.25].forEach(x=>{
-  rect(x,0,1.5,46.5,'#d6b887',f);
-  rect(x,76,1.5,20,'#d6b887',f);
+  rect(x,0,1.5,48,'#d6b887',f);       // lower remnants of studs 2 and 3
+  rect(x,76.5,1.5,19.5,'#d6b887',f); // upper remnants of studs 2 and 3
 });
-rect(1.5,46.5,36.75,1.5,'#bd9666',f);rect(1.5,74.5,36.75,1.5,'#bd9666',f);
-rect(10,48,1.5,26.5,'#d6b887',f);rect(25.5,48,1.5,26.5,'#d6b887',f);rect(11.5,50.875,14,1.5,'#bd9666',f);
-text(18.5,54,'14″ CLEAR OPENING',.9,'#fff',f);
+// Plates: bottom plate top = 49.5"; top plate underside = 75".
+rect(1.5,48,36.75,1.5,'#bd9666',f);
+rect(1.5,75,36.75,1.5,'#bd9666',f);
+// Two NEW vertical framing members, separate from studs 2 and 3.
+rect(10,49.5,1.5,25.5,'#c99f6c',f,'#785b3d',.22);
+rect(25.5,49.5,1.5,25.5,'#c99f6c',f,'#785b3d',.22);
+// Support plate: top at 52 7/8".
+rect(11.5,51.375,14,1.5,'#bd9666',f);
+text(18.5,55,'14″ CLEAR OPENING',.9,'#fff',f);
 // Vanity and basin; vanity occupies x=3.5..33.5, y=15..35
 rect(3.5,15,30,20,'#65452f',v);rect(3.5,33.8,30,1.2,'#eee9df',v);rect(4.5,16,8,17,'#735039',v);rect(13.5,16,19,17,'#684831',v);for(let x=14;x<32;x+=1.1)line(x,16,x,33,'#a17b58',v);
 rect(3.5,35,30,1.1,'#f2eee5',v);rect(5,35.2,27,1.2,'#f8f6f0',v);line(18.5,35,18.5,42,'#9b744d',v);text(18.5,12.3,'VANITY · 30″ × 20″',1,'#fff',v);

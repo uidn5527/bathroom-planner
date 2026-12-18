@@ -21,7 +21,7 @@ New framing opening: 14″ wide, X=11½″–25½″</div></section>
 <section><h2>Clearance check</h2><div id="status" class="readout status"></div></section>
 </aside></main>
 <script>
-(()=>{const $=id=>document.getElementById(id),svg=$('drawing'),NS='http://www.w3.org/2000/svg');const state={cab:38,shim:2.25,zoom:1,layers:{architecture:true,framing:true,fixtures:true,electrical:true,dimensions:true}};
+(()=>{const $=id=>document.getElementById(id),svg=$('drawing'),NS='http://www.w3.org/2000/svg';const state={cab:38,shim:2.25,zoom:1,layers:{architecture:true,framing:true,fixtures:true,electrical:true,dimensions:true}};
 const Y=y=>96-y, group=n=>el('g',{'data-layer':n}), el=(tag,attrs={},parent=svg)=>{const q=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>q.setAttribute(k,v));parent.append(q);return q};
 function rect(x,y,w,h,fill,parent,stroke='#675b4c',sw=.16){return el('rect',{x,y:Y(y+h),width:w,height:h,fill,stroke,'stroke-width':sw},parent)}
 function line(x1,y1,x2,y2,color,parent,dash=''){return el('line',{x1,y1:Y(y1),x2,y2:Y(y2),stroke:color,'stroke-width':.14,'stroke-dasharray':dash},parent)}
